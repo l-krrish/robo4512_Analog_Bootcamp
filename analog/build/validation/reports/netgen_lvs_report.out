@@ -1,0 +1,92 @@
+===================================================
+ Manual LVS Report: bootcamp_opamp
+ Layout vs Schematic Comparison
+===================================================
+
+LAYOUT NETLIST: ./magic/bootcamp_opamp.spice
+SCHEMATIC NETLIST: ../schematic/spice/bootcamp_opamp.spice
+
+---------------------------------------------------
+ DEVICE COUNT COMPARISON
+---------------------------------------------------
+                        Layout    Schematic
+sky130_fd_pr__nfet_01v8    3          3
+sky130_fd_pr__pfet_01v8    2          2
+TOTAL                      5          5
+Device count:              MATCH
+
+---------------------------------------------------
+ DEVICE PARAMETER COMPARISON
+---------------------------------------------------
+Layout X0 (nfet): W=20  L=2  <-> Schematic XM5: W=20 L=2   MATCH
+Layout X1 (nfet): W=20  L=1  <-> Schematic XM1: W=20 L=1   MATCH
+Layout X2 (pfet): W=40  L=1  <-> Schematic XM4: W=40 L=1   MATCH
+Layout X3 (pfet): W=40  L=1  <-> Schematic XM3: W=40 L=1   MATCH
+Layout X4 (nfet): W=20  L=1  <-> Schematic XM2: W=20 L=1   MATCH
+Device parameters:         MATCH
+
+---------------------------------------------------
+ PORT COMPARISON
+---------------------------------------------------
+Schematic ports: Vout, Vin+, Vin-, Vbias
+Layout ports:    Vout (found), others are internal nets
+
+Port Vout:    MATCH (present in both)
+Port Vin+:    MISMATCH (layout has auto-named net a_1040_n520#)
+Port Vin-:    MISMATCH (layout has auto-named net a_7040_n520#)
+Port Vbias:   MISMATCH (layout has auto-named net a_3440_n12520#)
+
+Note: Port labels Vin+, Vin-, Vbias are placed in the layout .mag
+file but did not connect to the corresponding metal1 traces during
+extraction. This is a routing issue to fix in Magic GUI.
+
+---------------------------------------------------
+ CONNECTIVITY COMPARISON
+---------------------------------------------------
+Schematic topology:
+  M1: drain=drain_L,  gate=Vin+,    source=tail,    body=GND
+  M2: drain=Vout,     gate=Vin-,    source=tail,    body=GND
+  M3: drain=drain_L,  gate=drain_L, source=VDD,     body=VDD
+  M4: drain=Vout,     gate=drain_L, source=VDD,     body=VDD
+  M5: drain=tail,     gate=Vbias,   source=GND,     body=GND
+
+Layout topology:
+  X0: drain=a_0_0#,   gate=a_3440#, source=GND,     body=VSUBS  [M5]
+  X1: drain=a_0_0#,   gate=a_1040#, source=a_0_0#,  body=VSUBS  [M1] *
+  X2: drain=Vout,     gate=a_7040#, source=a_6000#,  body=nwell  [M4]
+  X3: drain=a_0_0#,   gate=a_1040#, source=VDD,     body=nwell  [M3]
+  X4: drain=Vout,     gate=a_7040#, source=a_0_0#,  body=VSUBS  [M2]
+
+* ISSUE: X1 (M1) has source = drain = a_0_0# (shorted).
+  In schematic, M1 source=tail, drain=drain_L (different nets).
+  This is caused by metal1 routing overlap in the layout.
+
+Connectivity:              MISMATCH (M1 source/drain shorted)
+
+---------------------------------------------------
+ WELL/BODY COMPARISON
+---------------------------------------------------
+Schematic: NMOS body=GND, PMOS body=VDD
+Layout: NMOS body=VSUBS (substrate), PMOS body=nwell (separate wells)
+Note: M3 and M4 are in separate n-wells (w_n1480_12000# vs w_4520_12000#)
+      Schematic expects shared VDD body for both PMOS.
+Well connectivity:         MISMATCH (separate n-wells, need to merge)
+
+---------------------------------------------------
+ SUMMARY
+---------------------------------------------------
+Device count:       MATCH
+Device types:       MATCH
+Device parameters:  MATCH
+Port names:         PARTIAL (Vout matches, 3 ports need label fix)
+Connectivity:       MISMATCH (M1 routing error, n-well separation)
+
+OVERALL RESULT:     MISMATCH
+
+RECOMMENDED FIXES:
+1. Fix M1 metal1 routing: separate drain_L and tail nets
+2. Merge PMOS n-wells into a single well tied to VDD
+3. Ensure port labels (Vin+, Vin-, Vbias) connect to metal1 traces
+4. These fixes require interactive editing in Magic GUI
+
+===================================================

@@ -1,0 +1,77 @@
+VERSION 5.7 ;
+  NOWIREEXTENSIONATPIN ON ;
+  DIVIDERCHAR "/" ;
+  BUSBITCHARS "[]" ;
+MACRO bootcamp_opamp
+  CLASS BLOCK ;
+  FOREIGN bootcamp_opamp ;
+  ORIGIN 7.400 62.600 ;
+  SIZE 56.200 BY 221.500 ;
+  PIN VDD
+    ANTENNADIFFAREA 416.000000 ;
+    PORT
+      LAYER met1 ;
+        RECT 1.500 71.500 3.500 73.500 ;
+    END
+  END VDD
+  PIN GND
+    ANTENNADIFFAREA 104.000000 ;
+    PORT
+      LAYER met1 ;
+        RECT 13.500 -58.500 15.500 -56.500 ;
+    END
+  END GND
+  PIN Vin+
+    ANTENNAGATEAREA 20.000000 ;
+    PORT
+      LAYER met1 ;
+        RECT 4.500 25.000 7.000 27.500 ;
+    END
+  END Vin+
+  PIN Vin-
+    ANTENNAGATEAREA 20.000000 ;
+    PORT
+      LAYER met1 ;
+        RECT 34.500 25.000 37.000 27.500 ;
+    END
+  END Vin-
+  PIN Vout
+    ANTENNADIFFAREA 312.000000 ;
+    PORT
+      LAYER met1 ;
+        RECT 40.000 35.000 42.000 37.000 ;
+    END
+  END Vout
+  PIN Vbias
+    ANTENNAGATEAREA 40.000000 ;
+    PORT
+      LAYER met1 ;
+        RECT 17.000 -35.000 19.500 -33.000 ;
+    END
+  END Vbias
+  OBS
+      LAYER nwell ;
+        RECT -7.400 60.000 48.800 127.000 ;
+      LAYER li1 ;
+        RECT 0.900 -59.100 40.500 74.300 ;
+      LAYER met1 ;
+        RECT 0.700 37.280 42.600 158.900 ;
+        RECT 0.700 34.720 39.720 37.280 ;
+        RECT 42.280 34.720 42.600 37.280 ;
+        RECT 0.700 27.780 42.600 34.720 ;
+        RECT 0.700 24.720 4.220 27.780 ;
+        RECT 7.280 24.720 34.220 27.780 ;
+        RECT 37.280 24.720 42.600 27.780 ;
+        RECT 0.700 -32.720 42.600 24.720 ;
+        RECT 0.700 -35.280 16.720 -32.720 ;
+        RECT 19.780 -35.280 42.600 -32.720 ;
+        RECT 0.700 -56.220 42.600 -35.280 ;
+        RECT 0.700 -58.780 13.220 -56.220 ;
+        RECT 15.780 -58.780 42.600 -56.220 ;
+        RECT 0.700 -59.300 42.600 -58.780 ;
+      LAYER met2 ;
+        RECT 1.000 71.000 34.000 74.000 ;
+  END
+END bootcamp_opamp
+END LIBRARY
+

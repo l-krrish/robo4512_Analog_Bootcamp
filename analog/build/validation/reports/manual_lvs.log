@@ -1,0 +1,39 @@
+
+=== SCHEMATIC (../schematic/spice/bootcamp_opamp.spice) (5 devices) ===
+  2x nfet W=20.0 L=1.0
+  1x nfet W=20.0 L=2.0
+  2x pfet W=40.0 L=1.0
+  Node use counts:
+    drain_L                        appears 4x
+    GND                            appears 4x
+    VDD                            appears 4x
+    tail                           appears 3x
+    Vout                           appears 2x
+    Vin+                           appears 1x
+    Vin-                           appears 1x
+    Vbias                          appears 1x
+
+=== LAYOUT    (magic/bootcamp_opamp.spice) (5 devices) ===
+  2x nfet W=20.0 L=1.0
+  1x nfet W=20.0 L=2.0
+  2x pfet W=40.0 L=1.0
+  Node use counts:
+    a_0_0#                         appears 5x
+    VSUBS                          appears 3x
+    Vout                           appears 2x
+    a_3440_n12520#                 appears 1x
+    GND                            appears 1x
+    a_1040_n520#                   appears 1x
+    a_7040_12400#                  appears 1x
+    a_6000_14000#                  appears 1x
+    w_4520_12000#                  appears 1x
+    a_1040_12400#                  appears 1x
+    VDD                            appears 1x
+    w_n1480_12000#                 appears 1x
+    a_7040_n520#                   appears 1x
+
+=== Device-count check ===
+  PASS: same device-kind counts ({'nfet': 3, 'pfet': 2})
+
+=== Sizing check (W,L per kind) ===
+  PASS: identical (kind,W,L) multisets

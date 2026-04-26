@@ -1,0 +1,49 @@
+** TB2: AC Frequency Response
+** Measures: DC gain, 3dB bandwidth, GBW
+
+VDD VDD GND 1.8
+VDIFF inp inm dc 0 ac 1
+VCM inm GND 0.9
+Vbias nbias GND 0.6
+
+x1 out inp inm nbias bootcamp_opamp
+
+.param mc_mm_switch=0
+.param mc_pr_switch=0
+.include /home/krrish-l/.volare/sky130A/libs.tech/ngspice/corners/tt.spice
+.include /home/krrish-l/.volare/sky130A/libs.tech/ngspice/r+c/res_typical__cap_typical.spice
+.include /home/krrish-l/.volare/sky130A/libs.tech/ngspice/r+c/res_typical__cap_typical__lin.spice
+.include /home/krrish-l/.volare/sky130A/libs.tech/ngspice/corners/tt/specialized_cells.spice
+
+.subckt bootcamp_opamp Vout Vin+ Vin- Vbias
+*.ipin Vin+
+*.ipin Vin-
+*.ipin Vbias
+*.opin Vout
+XM1 drain_L Vin+ tail GND sky130_fd_pr__nfet_01v8 L=1 W=20 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
+XM2 Vout Vin- tail GND sky130_fd_pr__nfet_01v8 L=1 W=20 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
+XM3 drain_L drain_L VDD VDD sky130_fd_pr__pfet_01v8 L=1 W=40 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
+XM4 Vout drain_L VDD VDD sky130_fd_pr__pfet_01v8 L=1 W=40 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
+XM5 tail Vbias GND GND sky130_fd_pr__nfet_01v8 L=2 W=20 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
+.ends
+
+.GLOBAL GND
+.GLOBAL VDD
+
+.control
+save all
+ac dec 100 1 10G
+let gain_db = db(v(out))
+let phase_deg = 180/PI * ph(v(out))
+meas ac dc_gain max gain_db
+meas ac bw_3db when gain_db=dc_gain-3
+meas ac gbw when gain_db=0
+print dc_gain bw_3db gbw
+.endc
+
+.end

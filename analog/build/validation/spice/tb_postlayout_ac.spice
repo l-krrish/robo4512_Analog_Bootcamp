@@ -1,0 +1,37 @@
+** Post-Layout TB: AC Frequency Response
+** Compares extracted layout (with parasitics) vs pre-layout schematic
+
+VDD VDD GND 1.8
+VDIFF inp inm dc 0 ac 1
+VCM inm GND 0.9
+Vbias nbias GND 0.6
+
+x1 VDD GND inp inm out nbias bootcamp_opamp
+
+.param mc_mm_switch=0
+.param mc_pr_switch=0
+.include /home/krrish-l/.volare/sky130A/libs.tech/ngspice/corners/tt.spice
+.include /home/krrish-l/.volare/sky130A/libs.tech/ngspice/r+c/res_typical__cap_typical.spice
+.include /home/krrish-l/.volare/sky130A/libs.tech/ngspice/r+c/res_typical__cap_typical__lin.spice
+.include /home/krrish-l/.volare/sky130A/libs.tech/ngspice/corners/tt/specialized_cells.spice
+
+.include /home/krrish-l/projects/robo4512_Analog_Bootcamp/analog/layout/bootcamp_opamp.spice
+
+.GLOBAL GND
+.GLOBAL VDD
+
+.control
+save all
+ac dec 100 1 10G
+let gain_db = db(v(out))
+let phase_deg = 180/PI * ph(v(out))
+meas ac dc_gain max gain_db
+meas ac bw_3db when gain_db=dc_gain-3
+meas ac gbw when gain_db=0
+echo
+echo "====== Post-Layout AC Results ======"
+print dc_gain bw_3db gbw
+echo "===================================="
+.endc
+
+.end

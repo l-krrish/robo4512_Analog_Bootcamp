@@ -1,0 +1,36 @@
+** Post-Layout TB: Output Impedance
+** Uses extracted netlist with parasitics
+
+VDD VDD GND 1.8
+VCM inp GND 0.9
+VCM2 inm GND 0.9
+Vbias nbias GND 0.6
+Itest out GND dc 0 ac 1u
+
+x1 out inp inm nbias bootcamp_opamp_extracted
+
+.param mc_mm_switch=0
+.param mc_pr_switch=0
+.include /home/krrish-l/.volare/sky130A/libs.tech/ngspice/corners/tt.spice
+.include /home/krrish-l/.volare/sky130A/libs.tech/ngspice/r+c/res_typical__cap_typical.spice
+.include /home/krrish-l/.volare/sky130A/libs.tech/ngspice/r+c/res_typical__cap_typical__lin.spice
+.include /home/krrish-l/.volare/sky130A/libs.tech/ngspice/corners/tt/specialized_cells.spice
+
+.include ../magic/bootcamp_opamp_extracted.spice
+
+.GLOBAL GND
+.GLOBAL VDD
+
+.control
+save all
+ac dec 100 1 10G
+let zout = v(out) / 1e-6
+let zout_mag = mag(zout)
+let zout_dc = zout_mag[0]
+echo
+echo "====== Post-Layout Output Impedance Results ======"
+print zout_dc
+echo "==================================================="
+.endc
+
+.end

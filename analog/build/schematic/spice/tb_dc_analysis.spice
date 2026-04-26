@@ -1,0 +1,53 @@
+** sch_path: /home/krrish-l/projects/robo4512_Analog_Bootcamp/analog/schematics/tb_dc_analysis.sch
+**.subckt tb_dc_analysis
+x1 net4 net1 net2 net3 bootcamp_opamp
+VDD VDD GND 1.8
+VDIFF net1 net2 0
+VCM net2 GND 0.9
+Vbias net3 GND 0.6
+**** begin user architecture code
+
+.control
+save all
+dc VDIFF -50m 50m 0.1m
+plot v(net4) vs v(net1)-v(net2) title 'VTC'
+meas dc vout_at_zero find v(net4) at=0
+let gain = deriv(v(net4))
+plot gain title 'Gain'
+print maximum(gain)
+.endc
+
+
+.param mc_mm_switch=0
+.param mc_pr_switch=0
+.include /home/krrish-l/.volare/sky130A/libs.tech/ngspice/corners/tt.spice
+.include /home/krrish-l/.volare/sky130A/libs.tech/ngspice/r+c/res_typical__cap_typical.spice
+.include /home/krrish-l/.volare/sky130A/libs.tech/ngspice/r+c/res_typical__cap_typical__lin.spice
+.include /home/krrish-l/.volare/sky130A/libs.tech/ngspice/corners/tt/specialized_cells.spice
+
+**** end user architecture code
+**.ends
+
+* expanding   symbol:  bootcamp_opamp.sym # of pins=4
+** sym_path: /home/krrish-l/projects/robo4512_Analog_Bootcamp/analog/schematics/bootcamp_opamp.sym
+** sch_path: /home/krrish-l/projects/robo4512_Analog_Bootcamp/analog/schematics/bootcamp_opamp.sch
+.subckt bootcamp_opamp Vout Vin+ Vin- Vbias
+*.ipin Vin+
+*.ipin Vin-
+*.opin Vout
+*.ipin Vbias
+XM1 net1 Vin+ net2 GND sky130_fd_pr__nfet_01v8 L=1 W=20 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
+XM2 Vout Vin- net2 GND sky130_fd_pr__nfet_01v8 L=1 W=20 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
+XM3 net1 net1 VDD VDD sky130_fd_pr__pfet_01v8 L=1 W=40 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
+XM4 Vout net1 VDD VDD sky130_fd_pr__pfet_01v8 L=1 W=40 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
+XM5 net2 Vbias GND GND sky130_fd_pr__nfet_01v8 L=2 W=20 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
+.ends
+
+.GLOBAL VDD
+.GLOBAL GND
+.end

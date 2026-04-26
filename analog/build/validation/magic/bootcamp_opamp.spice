@@ -1,0 +1,10 @@
+* NGSPICE file created from bootcamp_opamp.ext - technology: sky130A
+
+.subckt bootcamp_opamp VDD GND Vin+ Vin- Vout Vbias
+X0 a_0_0# Vbias GND VSUBS sky130_fd_pr__nfet_01v8 ad=104 pd=50.4 as=104 ps=50.4 w=20 l=2
+X1 a_800_12400# Vin+ a_0_0# VSUBS sky130_fd_pr__nfet_01v8 ad=104 pd=50.4 as=104 ps=50.4 w=20 l=1
+X2 Vout a_800_12400# VDD w_n1480_12000# sky130_fd_pr__pfet_01v8 ad=208 pd=90.4 as=208 ps=90.4 w=40 l=1
+X3 a_800_12400# a_800_12400# VDD w_n1480_12000# sky130_fd_pr__pfet_01v8 ad=208 pd=90.4 as=208 ps=90.4 w=40 l=1
+X4 Vout Vin- a_0_0# VSUBS sky130_fd_pr__nfet_01v8 ad=104 pd=50.4 as=104 ps=50.4 w=20 l=1
+.ends
+

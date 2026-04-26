@@ -1,0 +1,34 @@
+* NGSPICE file created from bootcamp_opamp.ext - technology: sky130A
+
+.subckt bootcamp_opamp VDD GND Vin+ Vin- Vout Vbias
+X0 a_0_0# Vbias GND VSUBS sky130_fd_pr__nfet_01v8 ad=104 pd=50.4 as=104 ps=50.4 w=20 l=2
+X1 a_800_12400# Vin+ a_0_0# VSUBS sky130_fd_pr__nfet_01v8 ad=104 pd=50.4 as=104 ps=50.4 w=20 l=1
+X2 Vout a_800_12400# VDD w_n1480_12000# sky130_fd_pr__pfet_01v8 ad=208 pd=90.4 as=208 ps=90.4 w=40 l=1
+X3 a_800_12400# a_800_12400# VDD w_n1480_12000# sky130_fd_pr__pfet_01v8 ad=208 pd=90.4 as=208 ps=90.4 w=40 l=1
+X4 Vout Vin- a_0_0# VSUBS sky130_fd_pr__nfet_01v8 ad=104 pd=50.4 as=104 ps=50.4 w=20 l=1
+C0 Vbias a_0_0# 0.19897f
+C1 a_0_0# Vin+ 0.3096f
+C2 GND Vbias 0.07343f
+C3 a_0_0# Vout 0.23819f
+C4 VDD Vout 0.15273f
+C5 GND a_0_0# 0.11907f
+C6 Vin- Vout 0.24119f
+C7 a_0_0# Vin- 0.18327f
+C8 w_n1480_12000# Vout 1.94489f
+C9 a_800_12400# Vin+ 0.24119f
+C10 a_800_12400# Vout 0.20243f
+C11 a_800_12400# a_0_0# 0.44294f
+C12 VDD w_n1480_12000# 2.57865f
+C13 VDD a_800_12400# 3.9755f
+C14 a_800_12400# w_n1480_12000# 9.69573f
+C15 GND VSUBS 0.77577f
+C16 Vbias VSUBS 5.61966f
+C17 Vin- VSUBS 4.74134f
+C18 Vin+ VSUBS 4.74134f
+C19 Vout VSUBS 9.76676f
+C20 VDD VSUBS 1.60459f
+C21 a_0_0# VSUBS 14.8921f
+C22 a_800_12400# VSUBS 24.9594f
+C23 w_n1480_12000# VSUBS 0.45185p
+.ends
+
